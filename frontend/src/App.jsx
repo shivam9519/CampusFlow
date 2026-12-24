@@ -54,6 +54,43 @@ function App() {
         }
     ]);
 
+    const [formData, setFormData] = useState({
+        name: "",
+        description: "",
+        category: ""
+    });
+
+    const handleChange = (e) => {
+        const { name, value } = e.target;
+
+        setFormData((previousData) => ({
+            ...previousData,
+            [name]: value
+        }));
+    };
+    const handleSubmit = (e) => {
+        e.preventDefault();
+
+        const newOrganization = {
+            id: Date.now(),
+            name: formData.name,
+            description: formData.description,
+            category: formData.category,
+            members: 0
+        };
+
+        setOrganizations((previousOrganizations) => [
+            ...previousOrganizations,
+            newOrganization
+        ]);
+
+        setFormData({
+            name: "",
+            description: "",
+            category: ""
+        });
+    };
+
     // Register for an event
     const registerForEvent = (eventId) => {
 
@@ -149,6 +186,44 @@ function App() {
             <section className="organizations-section">
 
                 <h2>Campus Organizations</h2>
+
+                <form onSubmit={handleSubmit}>
+
+                    <input
+                        type="text"
+                        name="name"
+                        placeholder="Organization Name"
+                        value={formData.name}
+                        onChange={handleChange}
+                        required
+                    />
+
+                    <textarea
+                        name="description"
+                        placeholder="Organization Description"
+                        value={formData.description}
+                        onChange={handleChange}
+                        required
+                    />
+
+                    <select
+                        name="category"
+                        value={formData.category}
+                        onChange={handleChange}
+                        required
+                    >
+                        <option value="">Select Category</option>
+                        <option value="Technical">Technical</option>
+                        <option value="Cultural">Cultural</option>
+                        <option value="Sports">Sports</option>
+                        <option value="Other">Other</option>
+                    </select>
+
+                    <button type="submit">
+                        Create Organization
+                    </button>
+
+                </form>
 
                 <div className="organizations-container">
 
