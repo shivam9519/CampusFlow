@@ -1,4 +1,11 @@
-:root{
-  background-color: rgb(154, 18, 136);
-  container-type: var(gold);
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #f4f5fb;
+    color: #252b50;
 }
