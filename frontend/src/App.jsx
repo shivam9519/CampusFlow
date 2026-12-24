@@ -1,6 +1,7 @@
 import { useState } from "react";
 import EventCard from "./components/EventCard";
 import "./App.css";
+import OrganizationCard from "./components/OrganizationCard";
 
 function App() {
 
@@ -26,6 +27,30 @@ function App() {
             description: "Learn robotics and practical engineering.",
             participants: 30,
             capacity: 50
+        }
+    ]);
+
+    const [organizations, setOrganizations] = useState([
+        {
+            id: 1,
+            name: "Prometeo",
+            description: "The annual technical festival of IIT Jodhpur.",
+            category: "Technical Fest",
+            members: 50
+        },
+        {
+            id: 2,
+            name: "Robotics Club",
+            description: "A community for robotics enthusiasts.",
+            category: "Technical",
+            members: 35
+        },
+        {
+            id: 3,
+            name: "Music Society",
+            description: "A place for music lovers.",
+            category: "Cultural",
+            members: 25
         }
     ]);
 
@@ -115,6 +140,22 @@ function App() {
                             onCancel={() =>
                                 cancelRegistration(event.id)
                             }
+                        />
+                    ))}
+
+                </div>
+
+            </section>
+            <section className="organizations-section">
+
+                <h2>Campus Organizations</h2>
+
+                <div className="organizations-container">
+
+                    {organizations.map((organization) => (
+                        <OrganizationCard
+                            key={organization.id}
+                            organization={organization}
                         />
                     ))}
 
