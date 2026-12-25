@@ -1,4 +1,4 @@
-function OrganizationCard({ organization }) {
+function OrganizationCard({ organization, onDelete }) {
     return (
         <div className="organization-card">
 
@@ -13,6 +13,9 @@ function OrganizationCard({ organization }) {
             <p>
                 Members: {organization.members}
             </p>
+            <button onClick={() => onDelete(organization.id)}>
+                Delete Organization
+            </button>
 
         </div>
     );
