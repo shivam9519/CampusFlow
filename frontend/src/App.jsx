@@ -1,11 +1,21 @@
 import { useState } from "react";
-import { Link, Routes, Route } from "react-router-dom";
+import { NavLink, Routes, Route } from "react-router-dom";
 
 import Dashboard from "./pages/Dashboard";
 import Events from "./pages/Events";
 import Organizations from "./pages/Organizations";
 
 import "./App.css";
+import {
+  LayoutDashboard,
+  Building2,
+  CalendarDays,
+  ClipboardList,
+  Users,
+  Bell,
+  Settings,
+  Search
+} from "lucide-react";
 
 function App() {
   const [events, setEvents] = useState([
@@ -150,63 +160,155 @@ function App() {
     0
   );
 
-  return (
-    <div className="app">
+return (
+  <div className="app-layout">
 
-      <header>
-        <h1>CampusFlow</h1>
-        <p>Manage your campus events in one place.</p>
+    {/* SIDEBAR */}
+    <aside className="sidebar">
+
+      <div className="sidebar-brand">
+        <div className="brand-icon">C</div>
+        <h2>CampusFlow</h2>
+      </div>
+
+      <p className="menu-label">WORKSPACE</p>
+
+     <nav className="sidebar-menu">
+
+        <p className="menu-label">WORKSPACE</p>
+
+        <NavLink to="/" end className={({ isActive }) =>
+            isActive ? "sidebar-link active" : "sidebar-link"
+        }>
+            <LayoutDashboard size={19} />
+            <span>Dashboard</span>
+        </NavLink>
+
+        <NavLink to="/organizations" className={({ isActive }) =>
+            isActive ? "sidebar-link active" : "sidebar-link"
+        }>
+            <Building2 size={19} />
+            <span>Organizations</span>
+        </NavLink>
+
+        <NavLink to="/events" className={({ isActive }) =>
+            isActive ? "sidebar-link active" : "sidebar-link"
+        }>
+            <CalendarDays size={19} />
+            <span>Events</span>
+        </NavLink>
+
+        <div className="sidebar-link disabled-link">
+            <ClipboardList size={19} />
+            <span>Tasks</span>
+        </div>
+
+        <div className="sidebar-link disabled-link">
+            <Users size={19} />
+            <span>Members</span>
+        </div>
+
+        <div className="sidebar-link disabled-link">
+            <Bell size={19} />
+            <span>Notifications</span>
+        </div>
+
+        <div className="sidebar-link disabled-link">
+            <Settings size={19} />
+            <span>Settings</span>
+        </div>
+
+    </nav>
+
+      <div className="sidebar-bottom">
+        <div className="profile-avatar">S</div>
+
+        <div className="profile-info">
+          <h4>Shivam</h4>
+          <p>Student</p>
+        </div>
+      </div>
+
+    </aside>
+
+
+    {/* MAIN CONTENT */}
+    <main className="main-area">
+
+      {/* TOPBAR */}
+      <header className="topbar">
+
+        <div className="topbar-title">
+          Campus Management
+        </div>
+
+        <div className="search-box">
+          <Search size={18} />
+          <input
+            type="text"
+            placeholder="Search events, organizations..."
+          />
+        </div>
+
+        <div className="topbar-right">
+         <button className="notification-button" type="button">
+            <Bell size={19} />
+        </button>
+
+          <div className="topbar-avatar">S</div>
+        </div>
+
       </header>
 
-      <nav>
-        <Link to="/">Dashboard</Link>
-        {" | "}
-        <Link to="/events">Events</Link>
-        {" | "}
-        <Link to="/organizations">Organizations</Link>
-      </nav>
 
-      <Routes>
+      {/* PAGE CONTENT */}
+      <div className="page-content">
 
-        <Route
-          path="/"
-          element={
-            <Dashboard
-              events={events}
-              totalParticipants={totalParticipants}
-              organizations={organizations}
-            />
-          }
-        />
+        <Routes>
 
-        <Route
-          path="/events"
-          element={
-            <Events
-              events={events}
-              registerForEvent={registerForEvent}
-              cancelRegistration={cancelRegistration}
-            />
-          }
-        />
+          <Route
+            path="/"
+            element={
+              <Dashboard
+                events={events}
+                totalParticipants={totalParticipants}
+                organizations={organizations}
+              />
+            }
+          />
 
-        <Route
-          path="/organizations"
-          element={
-            <Organizations
-              organizations={organizations}
-              formData={formData}
-              handleChange={handleChange}
-              handleSubmit={handleSubmit}
-              deleteOrganization={deleteOrganization}
-            />
-          }
-        />
+          <Route
+            path="/events"
+            element={
+              <Events
+                events={events}
+                registerForEvent={registerForEvent}
+                cancelRegistration={cancelRegistration}
+              />
+            }
+          />
 
-      </Routes>
+          <Route
+            path="/organizations"
+            element={
+              <Organizations
+                organizations={organizations}
+                formData={formData}
+                handleChange={handleChange}
+                handleSubmit={handleSubmit}
+                deleteOrganization={deleteOrganization}
+              />
+            }
+          />
 
-    </div>
-  );
+        </Routes>
+
+      </div>
+
+    </main>
+
+  </div>
+);
 }
 
 export default App;
