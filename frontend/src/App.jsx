@@ -1,11 +1,14 @@
 import { useState } from "react";
 import { NavLink, Routes, Route } from "react-router-dom";
-
+import Members from "./pages/Members";
 import Dashboard from "./pages/Dashboard";
 import Events from "./pages/Events";
 import Organizations from "./pages/Organizations";
-
+import Settings from "./pages/Settings";
 import "./App.css";
+import Tasks from "./pages/Tasks";
+
+import Notifications from "./pages/Notifications";
 import {
   LayoutDashboard,
   Building2,
@@ -13,7 +16,7 @@ import {
   ClipboardList,
   Users,
   Bell,
-  Settings,
+  Settings as SettingsIcon,
   Search
 } from "lucide-react";
 
@@ -198,25 +201,45 @@ return (
             <span>Events</span>
         </NavLink>
 
-        <div className="sidebar-link disabled-link">
+       <NavLink
+            to="/tasks"
+            className={({ isActive }) =>
+                isActive ? "sidebar-link active" : "sidebar-link"
+            }
+            >
             <ClipboardList size={19} />
             <span>Tasks</span>
-        </div>
+        </NavLink>
 
-        <div className="sidebar-link disabled-link">
+       <NavLink
+            to="/members"
+            className={({ isActive }) =>
+                isActive ? "sidebar-link active" : "sidebar-link"
+            }
+            >
             <Users size={19} />
             <span>Members</span>
-        </div>
+        </NavLink>
 
-        <div className="sidebar-link disabled-link">
+         <NavLink
+            to="/notifications"
+            className={({ isActive }) =>
+                isActive ? "sidebar-link active" : "sidebar-link"
+            }
+            >
             <Bell size={19} />
             <span>Notifications</span>
-        </div>
+        </NavLink>
 
-        <div className="sidebar-link disabled-link">
-            <Settings size={19} />
+      <NavLink
+            to="/settings"
+            className={({ isActive }) =>
+                isActive ? "sidebar-link active" : "sidebar-link"
+            }
+            >
+         <SettingsIcon size={19} />
             <span>Settings</span>
-        </div>
+            </NavLink>
 
     </nav>
 
@@ -276,6 +299,22 @@ return (
               />
             }
           />
+          <Route
+                path="/tasks"
+                element={<Tasks />}
+            />
+            <Route
+                path="/members"
+                element={<Members />}
+            />
+            <Route
+                path="/settings"
+                element={<Settings />}
+            />
+            <Route
+                path="/notifications"
+                element={<Notifications />}
+            />
 
           <Route
             path="/events"
